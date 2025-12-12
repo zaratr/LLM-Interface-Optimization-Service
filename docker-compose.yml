@@ -1,0 +1,11 @@
+version: "3.9"
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - LLM_OPT_DEFAULT_BACKEND=optimized
+      - LLM_OPT_MAX_BATCH_SIZE=4
+      - LLM_OPT_MAX_BATCH_WAIT_MS=50
+    command: ["uvicorn", "llm_inference_opt.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
