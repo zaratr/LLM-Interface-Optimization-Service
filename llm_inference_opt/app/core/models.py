@@ -7,7 +7,7 @@ class InferenceRequest(BaseModel):
     """Schema for inference requests."""
 
     model_backend: str | None = Field(
-        None, description="Backend to use: naive, optimized, or quantized."
+        None, description="Backend to use: naive, optimized, quantized, lora, or speculative."
     )
     prompt: str = Field(..., description="Prompt text to generate a completion for.")
     max_tokens: int | None = Field(
@@ -18,6 +18,14 @@ class InferenceRequest(BaseModel):
     )
     stream: bool = Field(
         False, description="Whether the response should be streamed incrementally."
+    )
+    adapter_id: str | None = Field(
+        None,
+        description=(
+            "LoRA adapter to hot-swap for this request (lora backend only). "
+            "Options: code-python, code-sql, summarization, classification, translation, qa-extractive. "
+            "When omitted the engine infers the adapter from the prompt."
+        ),
     )
 
 

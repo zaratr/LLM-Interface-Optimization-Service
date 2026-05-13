@@ -19,11 +19,15 @@ async def infer(request: InferenceRequest) -> InferenceResponse:
         raise HTTPException(status_code=400, detail="Streaming not implemented yet")
 
     with measure_time() as timer:
-        result = await engine.generate(
+        generate_kwargs: dict = dict(
             prompt=request.prompt,
             max_tokens=request.max_tokens,
             temperature=request.temperature,
         )
+        # Forward adapter_id only to the LoRA engine; other engines ignore it.
+        if request.adapter_id is not None and engine.backend_name == "lora":
+            generate_kwargs["adapter_id"] = request.adapter_id
+        result = await engine.generate(**generate_kwargs)
 
     total_tokens = result.prompt_tokens + result.completion_tokens
     latency_ms = timer.elapsed_ms

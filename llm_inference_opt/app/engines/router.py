@@ -6,8 +6,10 @@ from ..config import settings
 from ..core.logging import logger
 from .base import InferenceEngine
 from .hf_engine import HuggingFaceEngine
+from .lora_engine import LoRAEngine
 from .optimized_engine import OptimizedEngine
 from .quantized_engine import QuantizedEngine
+from .speculative_engine import SpeculativeEngine
 
 
 @lru_cache(maxsize=1)
@@ -20,6 +22,8 @@ def _engine_registry() -> dict[str, InferenceEngine]:
             max_batch_wait_ms=settings.max_batch_wait_ms,
         ),
         "quantized": QuantizedEngine(),
+        "lora": LoRAEngine(),
+        "speculative": SpeculativeEngine(),
     }
 
 
