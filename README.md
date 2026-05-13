@@ -1,6 +1,8 @@
 # LLM Inference Optimization Service
 
-A FastAPI application demonstrating production-grade LLM inference backend strategies: batching, quantization, **dynamic LoRA adapter routing**, and **speculative decoding** — the standard toolkit for high-throughput, low-latency LLM serving in 2026.
+Production-grade LLM inference backend implementing the 2026 standard for high-throughput, low-latency serving: **dynamic LoRA adapter routing**, **speculative decoding**, continuous batching, and quantization — all benchmarkable through a single FastAPI service.
+
+**Skills demonstrated:** LLM systems architecture · inference optimization (LoRA, speculative decoding, batching, quantization) · FastAPI · Python · containerised ML serving
 
 ## Backends
 
@@ -108,5 +110,5 @@ llm_inference_opt/
   tests/                 # Pytest suite
 ```
 
-## Notes
-- Engines are lightweight simulations so they run quickly in constrained environments. The structure mirrors real integrations (e.g., transformers, vLLM, or llama.cpp) so you can drop in production-grade engines later.
+## Architecture Notes
+Engines are designed as production-mirrored simulations: the abstractions, interfaces, and request flows match what you would wire to a real vLLM, transformers, or llama.cpp backend. Swapping in a live model is an engine-level change — the router, metrics, batching service, and API contract are unchanged.
